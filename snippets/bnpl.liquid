@@ -1,0 +1,36 @@
+<style>
+  .happy-pay-caption { display:none;}
+  .happy-pay-caption {font-size:15px;}
+  .acc-bnpl {width:100%;}
+  .acc-bnpl .left {width:80%;float:left;height:22px;}
+  .acc-bnpl .right {width:20%; text-align:right;float:left;font-size:22px; font-weight:bold;height:22px; margin-top: -6px; cursor:pointer;}
+  .bnpl-box {display:none;width:100%;clear:both; padding: 5px;}
+  .bnpl-text {font-size:14px; color:#777777;}
+  .bnpl {    border-top: 1px solid #7777;    padding-top: 10px;  }
+  .bnpl-end {      border-top: 1px solid #7777;   margin-top: 33px; }
+</style>
+<div class="bnpl">
+  
+<div class="bnpl-caption">BUY NOW, PAY LATER</div>
+<div class="acc-bnpl">
+  <div class="left">
+<span class="bnpl-text">From R{{ product.price | divided_by: 2 | money_without_currency | remove: ',' }} per month</span>    
+  </div>
+  <div class="right" onclick="$('.bnpl-box').toggle();">
+   +
+  </div>
+</div>
+
+<div class="bnpl-box">
+    <script async id="happypay_script" async src="https://widgets.happypay.co.za/integrations/shopify_widget.js?amount={{ product.price | money_without_currency | remove: ',' }}" type="application/javascript"></script>
+    
+    
+    <script async src="https://widgets.payflex.co.za/payflex-widget-2.0.0.js?type=calculator&amount={{ product.price | money_without_currency | remove: ',' }}&logo_type=purple&pay_type=3" type="application/javascript"></script>
+
+    <script async src="https://mobicred.co.za/plugins/instalment.js"></script>
+    <div id="instalmentCalc" data-amount="{{ product.price | money_without_currency | remove: ',' }}"></div> 
+</div>
+   
+  
+</div>
+<div class="bnpl-end"></div>

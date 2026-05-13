@@ -1,0 +1,55 @@
+<!--
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const freeItemVariantId = 6950490800213; // Replace with the variant ID of the free item
+    const cartThreshold = 3500; // Threshold amount in the same currency as your store
+
+    // Function to fetch the cart
+    function fetchCart() {
+        return fetch('/cart.js')
+            .then(response => response.json());
+    }
+
+    // Function to update the cart
+    function updateCart(updates) {
+        return fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ updates })
+        }).then(response => response.json());
+    }
+
+    // Check the cart and add/remove free item
+    function checkAndUpdateCart() {
+        fetchCart().then(cart => {
+            const totalPrice = cart.items_subtotal_price / 100; // Shopify API returns price in cents
+            const freeItemInCart = cart.items.find(item => item.variant_id === freeItemVariantId);
+
+            if (totalPrice >= cartThreshold) {
+                if (!freeItemInCart) {
+                    // Add the free item to the cart
+                    const updates = { [freeItemVariantId]: 1 }; // Quantity of 1 for the free item
+                    updateCart(updates).then(() => {
+                        console.log('Free item added to cart.');
+                    });
+                }
+            } else {
+                if (freeItemInCart) {
+                    // Remove the free item from the cart
+                    const updates = { [freeItemVariantId]: 0 }; // Remove the item
+                    updateCart(updates).then(() => {
+                        console.log('Free item removed from cart.');
+                    });
+                }
+            }
+        });
+    }
+
+    // Initial check and set an interval to monitor changes
+    checkAndUpdateCart();
+
+    // Recheck the cart whenever an action is performed (e.g., add/remove/update items)
+    document.body.addEventListener('cart:updated', checkAndUpdateCart);
+});
+</script>
+-->

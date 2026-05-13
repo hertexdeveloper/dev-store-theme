@@ -1,0 +1,810 @@
+
+  <!-- CUSTOM -->
+<style>
+        a[href="/collections/offers"] {
+            color: #cc123c;
+        }
+
+        .mobile-nav-trigger {
+            position: absolute;
+            left: 10px;
+          top:2px;
+        }
+
+        .product-badges-block {
+            display: none;
+        }
+
+        .product-single__title {
+            position: relative;
+        }
+
+  .badge_block {
+    width:100%;
+    display:block;
+  }
+        .badge {
+            margin-right: 8px;
+            width: 80px !important;
+            height: 80px !important;
+            opacity: 1 !important;
+            display: block;
+            margin-top: 20px;
+        }
+
+        image-element .badge {
+            top: 15px;
+            left: initial;
+        }
+
+        .badge-product {
+            width: 80px;
+            opacity: 1 !important;
+            margin-right: 5px;
+        }
+
+        .product-badges-block {
+            margin-top: 0px;
+        }
+
+        @media only screen and (max-width: 480px) {
+            image-element .badge {
+                width: 60px !important;
+                height: 60px !important;
+            }
+        }
+
+        .ZoomyWishlistPageGrid span.zooomybtn {
+            cursor: pointer;
+            border: none;
+            margin: 2px;
+            padding: 9px 10px;
+            margin-top: 10px !important;
+            box-sizing: border-box;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .zopencartlink {
+            background: #000000;
+            color: #FFFFFF;
+            border: none;
+            padding: 4px 10px !important;
+            display: inline-block;
+            width: 100%;
+            margin-top: 20px;
+            margin-left: 2px;
+        }
+
+        div#ZooomyList {
+            float: left;
+            width: 100% !important;
+        }
+
+        #ZooomyList label {
+            width: 100%;
+        }
+
+
+        .zqty select {
+            width: 100%;
+        }
+
+        .zbodytitle {
+            font-weight: 600;
+            line-height: 20px;
+        }
+
+        #shopify-section-template--14241991721045__main .section-header__title {
+            text-align: center;
+        }
+
+        .slide-nav__image {
+            display: none;
+        }
+
+        .slide-nav__image+span {
+            padding-left: 0px;
+        }
+
+
+        .add-to-cart.btn--secondary {
+            border: 1px solid;
+            border-color: var(--colorTextBody);
+            background-color: #000;
+            color: #fff;
+        }
+
+        p.zooomypwishmsg {
+            text-align: center;
+            margin: 0;
+            padding: 8px 14px;
+            color: #FFFFFF;
+            margin: 0;
+            border: 2px solid #000 !important;
+            background-color: #fff !important;
+            color: #000 !important;
+        }
+
+        p.zooomypwishmsg .fa {
+            display: none;
+        }
+
+
+
+
+
+        .cs_map_container .map-new-theme-bg .top-search-container #search_radius {
+            padding: 0px 5px 0px 5px;
+        }
+
+        .cs_map_container .map-new-theme-bg .top-search-container #records {
+            padding: 0px 5px 0px 5px;
+        }
+
+        .cs_map_container .mnt-locations .polaris-detail:nth-of-type(2) svg {
+            width: 11px;
+            height: 15px;
+            padding-left: 2px;
+        }
+
+        .tool-tip-trigger__title {
+            text-decoration: underline !important;
+        }
+
+
+
+        /* Test 06 Menu Reposition */
+        .mobile-nav-open .site-nav #zooomy-head-wishlist-icon {
+            display: none;
+        }
+
+        header .header-layout[data-logo-align="center"] .header-item--search {
+            display: -webkit-box !important;
+            display: -ms-flexbox !important;
+            display: flex !important;
+        }
+
+        header .header-layout[data-logo-align="center"] .header-item--search .mobile-nav-trigger {
+            padding-left: 0;
+        }
+
+        @media screen and (max-width: 768px) {
+
+            header .header-layout[data-logo-align="center"] .header-item--search button.site-nav__compress-menu,
+            header .header-layout[data-logo-align="center"] .header-item--search is-land {
+                display: none;
+            }
+        }
+
+        header .header-layout[data-logo-align="center"] .site-nav #HeaderCartTrigger {
+            margin-left: 10px;
+        }
+
+        /* Test 05 Store Locator Icon */
+        @media screen and (max-width: 1080px) {
+            header .site-nav__link--store-locator {
+                padding-top: 14px;
+                padding-bottom: 18px;
+            }
+        }
+
+        @media screen and (max-width: 1080px) {
+            header .small--hide {
+                display: none !important;
+            }
+        }
+
+
+
+        @media only screen and (max-width: 768px) {
+            .site-nav__link--store-locator {
+                padding-right: 0px;
+            }
+        }       
+
+        /* Collection roll over image HTH-013*/
+        .HTH-013-1_var_1 .new-grid.product-grid.collection-grid .grid-item.HTH-013-1-show-second-image image-element {
+            display: none;
+        }
+
+        .HTH-013-1_var_1 .new-grid.product-grid.collection-grid .grid-item.HTH-013-1-show-second-image .grid-product__secondary-image {
+            display: block !important;
+            opacity: 1;
+        }
+
+        .HTH-013-1_var_1 .new-grid.product-grid.collection-grid .grid-item.HTH-013-1-show-second-image .grid-product__secondary-image image-element {
+            display: block;
+        }
+
+  p.zooomypwishmsg {
+    border-radius: 25px !important;
+    padding:11px 25px 11px 25px;
+}
+.colorBlobBox{
+  display: flex;
+    flex-direction: column;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+  .colorBlob {
+    width: 25px;
+    height: 25px;
+    border-radius: 100px;
+    margin-bottom: 5px;
+    margin-left: -3px;
+  }
+
+  @media (max-width: 768px) {
+  .variant-button-wrap label {
+    width: 100%;
+  }
+}
+
+
+  fieldset[data-type=Color] input[type=radio]:checked+label {
+    box-shadow: 0 0 0 0px var(--color-text-body);
+}
+  .variant-button-wrap label {
+    box-shadow: 0 0 0 0px var(--color-border);
+    display: inline-flex;
+    font: inherit;
+    position: relative;
+    display: inline-flex;
+    font-weight: 400;
+    padding: 7px 15px;
+    margin: 0 8px var(--label-bottom-margin) 0;
+    background-color: var(--color-body);
+    border-radius: 1px;
+    overflow: hidden;
+    text-align: center;
+    vertical-align: middle;
+    align-content: flex-start;
+    justify-content: center;
+    align-items: center;
+
+}
+  .variant-button-wrap label[data-color-swatch] {
+    padding: 0;
+    background-color: var(--swatch-bg-color);
+    background-image: var(--swatch-bg-image);
+    padding-top: 15px;
+}
+
+#shopify-section-template--15132130836565__main h1 {
+  text-align:center;
+}
+
+  .pincode-input {
+    margin-right: 10px;
+  }
+  #search_radius {
+    padding-left:10px;
+  }
+
+#omnisend-star-ratings-block{
+    margin-bottom:20px;
+  }
+
+  color-swatches.grid-product__colors{
+    display:none;
+  }
+  
+  .variant-button-wrap[data-type=Size] label {
+
+    border: 1px solid #80808033;
+}
+                </style>
+<input type="hidden" id="productTags" name="properties[_productTags]" value="{{product.tags}}">
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KK1R59574X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KK1R59574X'); 
+
+  
+</script>
+<script
+  src="https://code.jquery.com/jquery-1.9.1.min.js"
+  integrity="sha256-wS9gmOZBqsqWxgIVgA8Y9WcQOa7PgSIX+rPA0VL2rbQ="
+  crossorigin="anonymous">
+</script>
+            <script defer>
+    /* MGD - Custom scripts */
+
+              const debugMode = 1,
+            	testId = "Live",
+            	logInfo = testId + " -->",
+            	variation = 1;
+
+              const isMobile = window.matchMedia("(max-width: 768px)").matches;
+              
+              isChatOpen = false;
+              // A $( document ).ready() block.
+jQuery( document ).ready(function() {
+    jQuery('.product-single__title').find('br').remove();
+  
+  /* HTH-013*/
+	document.documentElement.classList.add('HTH-013-1_var_1');
+
+	const showSecondImage = (item) => {
+		item.classList.add(`HTH-013-1-show-second-image`);
+	};
+
+	const showFirstImage = (item) => {
+		item.classList.remove(`HTH-013-1-show-second-image`);
+	};
+
+	const observeGridItems = () => {
+		const products = document.querySelectorAll(`.new-grid.product-grid.collection-grid .grid-item:not(.HTH-013-1-changed)`);
+
+		for (const product of products) {
+			product.addEventListener("touchstart", () => showSecondImage(product));
+			product.addEventListener("touchend", () => showFirstImage(product));
+			product.addEventListener("touchcancel", () => showFirstImage(product));
+		}
+	};
+
+	// Observe initial grid items
+	observeGridItems();
+
+	// MutationObserver to detect new grid items
+	const mutationObserver = new MutationObserver(observeGridItems);
+	mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+
+
+  
+
+      /* Menu icon swap 
+      var zoomicon = $('#zooomy-head-wishlist-icon').html();
+      $('#zooomy-head-wishlist-icon').remove();
+      $('#HeaderCartTrigger').before(zoomicon);*/
+
+  
+      /* Test 05 Store Locator Icon */
+      const headerAccountOption = document.querySelector('header .site-nav [href="/account"]');
+      headerAccountOption.insertAdjacentHTML(
+      	"beforeBegin",
+      	`
+      		<a class="site-nav__link site-nav__link--icon site-nav__link--store-locator" href="/pages/store-locator">
+      			<svg width="17" height="24" viewBox="0 0 17 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M8.50492 1.2464C4.49759 1.2464 1.24976 4.4498 1.24976 8.40231C1.24976 9.75267 1.6395 11.0143 2.29906 12.0887L8.50492 22.517L14.7108 12.0887C15.3703 11.0143 15.7601 9.75267 15.7601 8.40231C15.7501 4.4498 12.5023 1.2464 8.50492 1.2464ZM8.49493 11.6156C6.54622 11.6156 4.95728 10.0582 4.95728 8.12633C4.95728 6.19443 6.53623 4.63708 8.49493 4.63708C10.4536 4.63708 12.0326 6.19443 12.0326 8.12633C12.0326 10.0582 10.4536 11.6156 8.49493 11.6156Z" fill="white" stroke="black" stroke-width="1.2" stroke-miterlimit="10"/> </svg>
+      			<span class="site-nav__icon-label small--hide"> Store Locator</span>
+      		</a>
+      	`
+      );
+
+      /* Chat open position fix */
+              jQuery('#shopify-chat > inbox-online-store-chat').css('bottom','155px');
+              jQuery('#shopify-chat > inbox-online-store-chat').click(function(e){
+                if(!isChatOpen){
+                     isChatOpen = true; 
+                     console.log("Chat open");
+                     jQuery('#shopify-chat > inbox-online-store-chat').css('bottom','0px');
+
+                    //chat closed
+                   setTimeout(function() {
+                    var chatRoot = $('inbox-online-store-chat')[0].shadowRoot;
+                          jQuery(chatRoot).find('button[name="closeChat"]').click(function(){
+                                  setTimeout(function() {  isChatOpen = false; },1000); 
+                                 console.log("Chat closed");
+                                 jQuery('#shopify-chat > inbox-online-store-chat').css('bottom','155px');
+                          });
+                     },1000);
+                }else{
+                      jQuery('#shopify-chat > inbox-online-store-chat').css('bottom','155px');
+                }
+              });
+
+
+});
+
+    document.addEventListener("contextmenu", function (e){
+        e.preventDefault();
+    }, false);
+
+              setInterval(function(){if( $($('.shopify-payment-button__button')[1]).length > 0) $('.shopify-payment-button__button')[1].remove();},200);
+             
+             //fix sort option on desktop
+             const queryString = window.location.search;
+             const urlParams = new URLSearchParams(queryString);
+             var sort_by = urlParams.get('sort_by');
+             if(sort_by == null)  setInterval(function(){  $('#SortBy').val('title-ascending');},500);
+              
+    if (typeof meta.product != 'undefined'){ loadProductBadges();} 
+    if (typeof meta.products != 'undefined') {  if(meta.products.length > 0){loadProductBadges();}}
+    //Loads the badges on the images based on the correct tags
+    function loadProductBadges() {
+        //single product page
+        jQuery('.product-block.product-block--price').append('<div class="product-block product-badges-block"></div>');
+        var tags = jQuery('#productTags').val();
+
+        //debugger;
+        console.log(tags);
+        var badgeNo = 0;
+        var offsetPercentage = 5;
+
+      //product spesific tags
+      jQuery('.product-single__title').append('<br/><br/>');
+            if (tags.includes("tag_not_all_colours_on_sale")) {
+                $('.product__price').append("<span class='tag_not_all_colours_on_sale' style='color:#f78181;font-weight:bold;font-size: 16px;'><br/>Note: Not all colours are on sale<span>");
+            }
+  
+
+            if (tags.includes("badge_machine_washable_40")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_40.png?v=1687872846"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Machine Washable 40</span><br/>');
+            }
+            if (tags.includes("badge_machine_washable_50")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_50.png?v=1687872846"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Machine Washable 50</span><br/>');
+            }
+            if (tags.includes("badge_machine_washable_60")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_60.png?v=1687872846"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Machine Washable 60</span><br/>');
+            }
+            if (tags.includes("badge_online_exclusive")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Exclusive_to_Online.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Online Exclusive</span><br/>');
+            }
+            if (tags.includes("badge_undercover_patio")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Undercover_Patio.png?v=1655465218"  class="badge" />');
+                jQuery('.product-badges-block').append('<span>Undercover Patio</span><br/>');
+            }
+            if (tags.includes("badge_fully_outdoor")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Fully_Outdoor.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Fully Outdoor</span><br/>');
+            }
+            if (tags.includes("badge_made_in_sa")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Made_in_SA.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Made in SA</span><br/>');
+            }
+            if (tags.includes("badge_organic_cotton")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Organic_Cotton.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Organic Cotton</span><br/>');
+            }
+            if (tags.includes("badge_recycled_materials")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Recycled_Materials.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Recycled Materials</span><br/>');
+            }
+
+            if (tags.includes("badge_handmade")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handmade.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Handmade</span><br/>');
+            }
+            if (tags.includes("badge_earth_friendly")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Earth_Friendly.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Earth Friendly</span><br/>');
+            }
+            if (tags.includes("badge_solar_rechargable")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Solar_Rechargeable.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Solar Rechargable</span><br/>');
+            }
+            if (tags.includes("badge_usb_rechargable")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_USB_Rechargeable.png?v=1655465218"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>USB Rechargable</span><br/>');
+            }
+            if (tags.includes("badge_hand_painted_finish")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-painted_Finish_d7bc96c2-17bf-4f56-811f-3c57e0d737d9.png?v=1659426513"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Painted Finish</span><br/>');
+            }
+            if (tags.includes("badge_premium_hand_painted_finish")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Premium_Hand-painted_Finish.png?v=1680166063"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Premium Hand Painted Finish</span><br/>');
+            }
+            if (tags.includes("badge_gold_foil_finish")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Gold_Foil_Finish_df13777b-aae6-4dad-95e2-2be43fdce0bd.png?v=1659426513"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Gold Foil Finish</span><br/>');
+            }
+            if (tags.includes("badge_extra_large")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Extra_Large_a2c49eca-49aa-4fa2-82f3-4c4400b45493.png?v=1659426513"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Extra Large</span><br/>');
+            }
+
+            if (tags.includes("badge_hand_knotted")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Knotted.png?v=1701868750"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Knotted</span><br/>');
+            }
+            if (tags.includes("badge_handwoven")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handwoven.png?v=1701868750"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Handwoven</span><br/>');
+            }
+            if (tags.includes("badge_mouth_blown")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Mouth-Blown.png?v=1701868750"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Mouth Blown</span><br/>');
+            }
+            if (tags.includes("badge_impasto_style_finish")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Impasto-Style_Finish.png?v=1706870323"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Impasto Style Finish</span><br/>');
+            }
+            if (tags.includes("badge_linen_canvas")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Linen_Canvas.png?v=1706870324"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Linen Canvas</span><br/>');
+            }
+            if (tags.includes("badge_wireless_charging")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Wireless_Charging.png?v=1708685859"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Wireless Charging</span><br/>');
+            }
+            if (tags.includes("badge_reversible_rug")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Reversible_Rug.png?v=1717750623"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Reversible</span><br/>');
+            }
+            if (tags.includes("badge_fabric")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hertex_Fabric.png?v=1719486050"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Fabric</span><br/>');
+            }
+
+
+            if (tags.includes("badge_hand_braided")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Braided.png?v=1723732200"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Braided</span><br/>');
+            }
+            if (tags.includes("badge_hand_stitched")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Stitched.png?v=1723732200"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Stiched</span><br/>');
+            }
+            if (tags.includes("badge_handloom")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handloom.png?v=1723732199"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Handloom</span><br/>');
+            }
+            if (tags.includes("badge_hand_tufted")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Tufted.png?v=1723732200"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Tufted</span><br/>');
+            }
+            if (tags.includes("badge_handloom_knotted")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handloom_Knotted.png?v=1723732200"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Handloom Knotted</span><br/>');
+            }
+            if (tags.includes("badge_hand_finished")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Finished.png?v=1724741173"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Hand Finished</span><br/>');
+            }
+
+                  if (tags.includes("badge_embroidered")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Embroidered.png?v=1731315777"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Embroidered</span><br/>');
+            }
+                  if (tags.includes("badge_textured_surface")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Textured_Surface.png?v=1731316999"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Textured Surface</span><br/>');
+            }
+                  if (tags.includes("badge_3D_art_on_canvas")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_3D_Art_On_Canvas.png?v=1731315778"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>3D Art On Canvas</span><br/>');
+            }
+                  if (tags.includes("badge_Easy_to_clean")) {
+                badgeNo++;
+                jQuery('.product-single__title').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Easy_To_Clean.png?v=1738056243"   class="badge" />');
+                jQuery('.product-badges-block').append('<span>Easy to clean</span><br/>');
+            }
+
+      
+
+            jQuery('.badge').fadeIn('slow');
+
+        /*  jQuery.ajax(
+              {
+                  type: "GET",
+                  url: document.location.origin + "/admin/api/2022-01/products/" + meta.product.id + ".json",
+                  contentType: "application/json; charset=utf-8",
+                  dataType: "json",
+                  async: true,
+                  cache: false,
+                  success: function (obj) {
+
+
+                  },
+                  complete: function () {
+
+                  }
+
+              }
+          );
+          */
+
+     
+    }
+
+     //Product collection view
+     // debugger;
+              /*
+      jQuery('.grid-item').each(function(){  
+        var tags = jQuery(this).attr('data-product-tags');  
+if(typeof tags != "undefined")
+{
+        badgeNo = 0;
+        offsetPercentage = 15;
+
+        if (tags.includes("badge_machine_washable_40")) { 
+             jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_40.png?v=1687872846"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+            badgeNo++;
+        }
+          if (tags.includes("badge_machine_washable_50")) {
+             jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_50.png?v=1687872846"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+            badgeNo++;
+        }
+          if (tags.includes("badge_machine_washable_60")) {
+             jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Machine_Washable_60.png?v=1687872846"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+            badgeNo++;
+        }
+        if (tags.includes("badge_online_exclusive")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Exclusive_to_Online.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+         badgeNo++;
+        }
+        if (tags.includes("badge_undercover_patio")) {
+            
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Undercover_Patio.png?v=1655465218" style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+           badgeNo++;
+        }
+        if (tags.includes("badge_fully_outdoor")) {
+            
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Fully_Outdoor.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_made_in_sa")) {
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Made_in_SA.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+           badgeNo++;
+        }
+        if (tags.includes("badge_organic_cotton")) {        
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Organic_Cotton.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+            badgeNo++;
+        }
+        if (tags.includes("badge_recycled_materials")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Recycled_Materials.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_handmade")) {           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handmade.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_earth_friendly")) {
+            
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Earth_Friendly.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_solar_rechargable")) {
+            
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Solar_Rechargeable.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_usb_rechargable")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_USB_Rechargeable.png?v=1655465218"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+           badgeNo++;
+        }
+        if (tags.includes("badge_hand_painted_finish")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-painted_Finish_d7bc96c2-17bf-4f56-811f-3c57e0d737d9.png?v=1659426513"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+        if (tags.includes("badge_premium_hand_painted_finish")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Premium_Hand-painted_Finish.png?v=1680166063"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+        if (tags.includes("badge_gold_foil_finish")) {
+           
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Gold_Foil_Finish_df13777b-aae6-4dad-95e2-2be43fdce0bd.png?v=1659426513"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+          badgeNo++;
+        }
+        if (tags.includes("badge_extra_large")) {
+          
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Extra_Large_a2c49eca-49aa-4fa2-82f3-4c4400b45493.png?v=1659426513"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+          if (tags.includes("badge_impasto_style_finish")) {
+          
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Impasto-Style_Finish.png?v=1706870323"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+          if (tags.includes("badge_linen_canvas")) {
+          
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Linen_Canvas.png?v=1706870324"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+          if (tags.includes("badge_wireless_charging")) {
+          
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Wireless_Charging.png?v=1708685859"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+          if (tags.includes("badge_reversible_rug")) {
+          
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Reversible_Rug.png?v=1717750623"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+        if (tags.includes("badge_fabric")) {
+            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hertex_Fabric.png"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+             badgeNo++;
+        }
+
+          
+        if (tags.includes("badge_hand_braided")) {
+            badgeNo++;
+                jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Braided.png?v=1723732200"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+        }
+                    if (tags.includes("badge_hand_stitched")) {
+            badgeNo++;
+                            jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Stitched.png?v=1723732200"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+        }
+              if (tags.includes("badge_handloom")) {
+            badgeNo++;
+                      jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handloom.png?v=1723732199"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+
+        }
+              if (tags.includes("badge_hand_tufted")) {
+            badgeNo++;
+                      jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Tufted.png?v=1723732200"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+
+        }
+              if (tags.includes("badge_handloom_knotted")) {
+            badgeNo++;
+                      jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Handloom_Knotted.png?v=1723732200"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+        }
+                if (tags.includes("badge_hand_finished")) {
+                      badgeNo++;
+                      jQuery(this).find('image-element').append('<img src="https://cdn.shopify.com/s/files/1/0551/0021/1285/files/HS_Hand-Finished.png?v=1724741173"  style="right: ' + ((badgeNo * 80) + offsetPercentage) + 'px!important;" class="badge" />');
+   
+          }
+
+  
+        jQuery('.badge').fadeIn('slow');
+}  
+      });          
+*/
+              
+    //Remove Tax text and insert wallpaper calc
+    if (window.location.href.includes('wallpaper')) {
+        jQuery('.product__policies.rte').html('<a href="/pages/wall-paper-calculator" >Wallpaper Calculator </a>');
+    } else {
+        jQuery('.product__policies').remove();
+    }
+
+    //remove any non product search results
+    jQuery('.search-grid').find('.grid-product').not('div[data-product-id]').remove();
+              
+
+              
+</script> 
+    {%- render 'free-product' -%}
+  <!-- CUSTOM -->

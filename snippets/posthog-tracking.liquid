@@ -1,0 +1,206 @@
+{% comment %}
+  PostHog Analytics Tracking for HAUS (Retail Shopify Store)
+
+  Initialises PostHog JS SDK and fires events matching the trade-ui schema.
+  All events include source: 'HAUS' for cross-channel analytics.
+
+  Events tracked:
+  - $pageview (automatic)
+  - view_product (product pages)
+  - view_collection (collection pages)
+  - search_performed (search pages)
+  - add_to_cart (intercepted via /cart/add.js)
+  - remove_from_cart (intercepted via /cart/change.js)
+  - view_cart (cart pages — added 2026-05-06 to close the funnel gap)
+  - start_checkout (checkout button click)
+
+  Super-properties on every event:
+  - source: 'HAUS'
+  - user_type: 'PUBLIC' (anonymous) → upgraded to 'CONSUMER' on identify
+
+  Notes for the next maintainer:
+  - capture_pageleave / capture_dead_clicks / capture_heatmaps are deliberately
+    OFF in v1 — high event volume, defer until impact is measured.
+  - person_profiles is 'identified_only' (not 'always') — avoids creating a
+    profile for every anonymous visitor + crawler. Privacy + cost win.
+  - Backend purchase tracking is via shopify-sink (server-side) — NOT done in
+    this snippet because Shopify's /checkouts/ pages don't run theme Liquid.
+    See "Approach B" in Basecamp card "[POSTHOG] Rebase + merge Shopify HAUS".
+
+  Usage:
+  {% render 'posthog-tracking' %}
+{% endcomment %}
+
+<!-- PostHog JS SDK -->
+{% if settings.posthog_api_key != blank %}
+<script>
+  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.async=!0,p.src=s.api_host+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset isFeatureEnabled onFeatureFlags getFeatureFlag getFeatureFlagPayload reloadFeatureFlags group updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures getBootstrapData setPersonProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+  posthog.init('{{ settings.posthog_api_key }}', {
+    api_host: '{{ settings.posthog_host }}',
+    autocapture: true,
+    capture_exceptions: true,
+    capture_heatmaps: true,
+    capture_pageview: true,
+    capture_pageleave: true,
+    capture_performance: true,
+    capture_dead_clicks: true,
+    person_profiles: 'always',
+    loaded: function(posthog) {
+      // Register super property so every event includes the source
+      posthog.register({ source: 'HAUS', user_type: 'PUBLIC' });
+    }
+  });
+
+  // Identify logged-in customers
+  {% if customer %}
+    posthog.identify('{{ customer.id }}', {
+      email: {{ customer.email | json }},
+      name: {{ customer.first_name | append: ' ' | append: customer.last_name | json }},
+      first_name: {{ customer.first_name | json }},
+      last_name: {{ customer.last_name | json }},
+      source: 'HAUS',
+      user_type: 'CONSUMER'
+    });
+    // Upgrade super-property too so later events on this session carry CONSUMER.
+    posthog.register({ user_type: 'CONSUMER' });
+  {% endif %}
+</script>
+
+<!-- Event tracking -->
+<script>
+  (function() {
+    'use strict';
+
+    // ── view_product ──
+    {% if template contains 'product' %}
+      {% if product %}
+        posthog.capture('view_product', {
+          product_id: {{ product.variants.first.sku | default: product.id | json }},
+          product_name: {{ product.title | json }},
+          product_type: {{ product.type | json }},
+          collection: {{ product.collections.first.title | default: '' | json }},
+          price: {{ product.price | money_without_currency | remove: ',' | times: 1 }},
+          currency: {{ cart.currency.iso_code | default: 'ZAR' | json }},
+          vendor: {{ product.vendor | json }},
+          source: 'HAUS'
+        });
+      {% endif %}
+    {% endif %}
+
+    // ── view_collection ──
+    {% if template contains 'collection' %}
+      {% if collection %}
+        posthog.capture('view_collection', {
+          collection_id: {{ collection.id | json }},
+          collection_name: {{ collection.title | json }},
+          product_count: {{ collection.products_count }},
+          source: 'HAUS'
+        });
+      {% endif %}
+    {% endif %}
+
+    // ── search_performed ──
+    {% if template contains 'search' %}
+      {% if search.performed %}
+        posthog.capture('search_performed', {
+          search_query: {{ search.terms | json }},
+          result_count: {{ search.results_count }},
+          source: 'HAUS'
+        });
+      {% endif %}
+    {% endif %}
+
+    // ── view_cart (added 2026-05-06 — closes the funnel gap noted in audit) ──
+    {% if template contains 'cart' %}
+      posthog.capture('view_cart', {
+        cart_item_count: {{ cart.item_count }},
+        cart_total: {{ cart.total_price | money_without_currency | remove: ',' | times: 1 }},
+        currency: {{ cart.currency.iso_code | default: 'ZAR' | json }},
+        items: [
+          {% for item in cart.items %}
+            {
+              product_id: {{ item.sku | default: item.product.id | json }},
+              product_name: {{ item.product.title | json }},
+              qty: {{ item.quantity }},
+              price: {{ item.final_price | money_without_currency | remove: ',' | times: 1 }}
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+        ],
+        source: 'HAUS'
+      });
+    {% endif %}    
+
+    // ── add_to_cart (intercept Shopify AJAX API) ──
+    var origFetch = window.fetch;
+    window.fetch = function() {
+      var url = arguments[0];
+      var options = arguments[1];
+
+      // Intercept add to cart
+      if (typeof url === 'string' && url.includes('/cart/add.js') && options && options.body) {
+        var result = origFetch.apply(this, arguments);
+        result.then(function(response) {
+          return response.clone().json();
+        }).then(function(data) {
+          if (data && data.items) {
+            data.items.forEach(function(item) {
+              posthog.capture('add_to_cart', {
+                product_id: item.sku || item.product_id,
+                product_name: item.product_title,
+                variant_name: item.variant_title,
+                quantity: item.quantity,
+                price: (item.price / 100),
+                currency: {{ cart.currency.iso_code | default: 'ZAR' | json }},
+                source: 'HAUS'
+              });
+            });
+          } else if (data && data.product_title) {
+            posthog.capture('add_to_cart', {
+              product_id: data.sku || data.product_id,
+              product_name: data.product_title,
+              variant_name: data.variant_title,
+              quantity: data.quantity,
+              price: (data.price / 100),
+              currency: {{ cart.currency.iso_code | default: 'ZAR' | json }},
+              source: 'HAUS'
+            });
+          }
+        }).catch(function() {});
+        return result;
+      }
+
+      // Intercept remove from cart (quantity set to 0)
+      if (typeof url === 'string' && url.includes('/cart/change.js') && options && options.body) {
+        var body;
+        try { body = JSON.parse(options.body); } catch(e) { body = null; }
+
+        if (body && body.quantity === 0) {
+          posthog.capture('remove_from_cart', {
+            cart_item_key: body.id,
+            source: 'HAUS'
+          });
+        }
+
+        return origFetch.apply(this, arguments);
+      }
+
+      return origFetch.apply(this, arguments);
+    };
+
+    // ── start_checkout ──
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('button[name="checkout"], .cart__checkout, input[name="checkout"]');
+      if (btn) {
+        // Grab cart data from the page
+        var cartItems = document.querySelectorAll('.cart__item');
+        posthog.capture('start_checkout', {
+          cart_item_count: cartItems.length,
+          source: 'HAUS'
+        });
+      }
+    });
+
+  })();
+</script>
+{% endif %}

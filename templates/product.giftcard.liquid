@@ -1,0 +1,236 @@
+{% comment %}
+  Template: product.giftcard.liquid
+  For: Gift card product with preset and custom price
+{% endcomment %}
+
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_button }}">
+    {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
+
+
+    {%- if settings.favicon != blank -%}
+      <link rel="shortcut icon" href="{{ settings.favicon | image_url: '32x32' }}" type="image/png">
+    {%- endif -%}
+
+    {%- assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros: gift_card.currency -%}
+    {%- assign formatted_initial_value_stripped = formatted_initial_value | strip_html -%}
+    {%- comment -%}Auto-disabled. Yoast plugin is taking care of SEO output.{%- endcomment -%}
+   
+      <title>{{ 'info.gift_card_title' | t: value: formatted_initial_value_stripped, shop: shop.name }}</title>
+      {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
+   
+
+    {%- comment -%}Auto-disabled. Yoast plugin is taking care of Meta Tags output.{%- endcomment -%}
+ 
+      <meta name="description" content="{{ 'info.gift_card_description' | t }}">
+      {%- comment -%} End Yoast auto-disable. {%- endcomment -%}
+ 
+
+    {%- render 'social-meta-tags' -%}
+
+    {%- render 'font-face' -%}
+    {{ 'components.css' | asset_url | stylesheet_tag: preload: true }}
+    {%- render 'css-variables' -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    </script>
+
+  
+
+    {{ content_for_header }}
+  </head>
+  <body
+    class="template-giftcard"
+    data-button_style="{{ settings.button_style }}"
+    data-edges="{{ settings.roundness }}"
+    data-type_header_capitalize="{{ settings.type_header_capitalize }}"
+    data-swatch_style="{{ settings.swatch_style }}"
+    data-grid-style="{{ settings.product_grid_style }}"
+  >
+    <div id="PageContainer">
+      <div class="page-width">
+        {%- section 'giftcard-header' -%}
+
+        <main class="giftcard" role="main">
+          {% assign product_form_id = 'giftcard-form-' | append: 1 %}
+
+          <div class="product-form-container">
+            <h1>{{ product.title }}</h1>
+            {{ content_for_layout }}
+            <form method="post" action="{{routes.cart_add_url}}" id="{{ product_form_id }}" enctype="multipart/form-data">
+              <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+
+              <label for="gift-card-amount">Select an amount:</label>
+              <select id="gift-card-amount" name="properties[Gift Card Amount]" onchange="toggleCustomAmount(this)">
+                <option value="100">R100</option>
+                <option value="200">R200</option>
+                <option value="300">R300</option>
+                <option value="400">R400</option>
+                <option value="custom">Custom amount</option>
+              </select>
+
+              <div id="custom-amount-wrapper" style="display:none; margin-top:10px;">
+                <label for="custom-amount">Enter custom amount (R):</label>
+                <input
+                  type="number"
+                  step="0.01"
+                  min="1"
+                  id="custom-amount"
+                  name="properties[Custom Amount]"
+                  placeholder="e.g. 1000.00"
+                >
+              </div>
+
+              <button type="submit" id="add-to-cart-btn">Add to cart</button>
+            </form>
+          </div>
+        </main>
+
+        <footer class="giftcard__footer">
+
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+
+<script>
+  function toggleCustomAmount(select) {
+    var wrapper = document.getElementById('custom-amount-wrapper');
+    if (select.value === 'custom') {
+      wrapper.style.display = 'block';
+    } else {
+      wrapper.style.display = 'none';
+    }
+  }
+
+  // Function to update displayed prices on the frontend
+  function updateDisplayedPrices(customAmount) {
+    // Update cart page prices if we're on the cart page
+    if (window.location.pathname === '/cart') {
+      // Find all price elements that need updating
+      var priceElements = document.querySelectorAll('.cart-item__price, .cart-item__final-price, .cart-item__total-price');
+      var subtotalElements = document.querySelectorAll('.cart-subtotal, .cart-total');
+      
+      // Format the custom amount as currency
+      var formattedAmount = 'R ' + customAmount.toFixed(2);
+      
+      // Update individual item prices
+      priceElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+      
+      // Update subtotal
+      subtotalElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+    }
+    
+    // Update checkout page prices if we're on checkout
+    if (window.location.pathname.includes('/checkout')) {
+      var checkoutPriceElements = document.querySelectorAll('.product__price, .product__final-price, .product__total');
+      var checkoutSubtotalElements = document.querySelectorAll('.subtotal, .total');
+      
+      var formattedAmount = 'R ' + customAmount.toFixed(2);
+      
+      checkoutPriceElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+      
+      checkoutSubtotalElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+    }
+  }
+
+  // Check if we're on cart or checkout page and update prices
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if there's a gift card with custom amount in the cart
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+        for (var i = 0; i < cart.items.length; i++) {
+          var item = cart.items[i];
+          if (item.properties && item.properties['Custom Amount']) {
+            var customAmount = parseFloat(item.properties['Custom Amount']);
+            if (customAmount > 0) {
+              updateDisplayedPrices(customAmount);
+              break;
+            }
+          }
+        }
+      })
+      .catch(error => {
+        console.log('Could not fetch cart data');
+      });
+  });
+
+  // Handle form submission for custom amounts
+  document.getElementById('{{ product_form_id }}').addEventListener('submit', function (e) {
+    var amountSelect = document.getElementById('gift-card-amount');
+    var customAmountInput = document.getElementById('custom-amount');
+    var addToCartBtn = document.getElementById('add-to-cart-btn');
+    
+    // If it's a custom amount, handle it with JavaScript
+    if (amountSelect.value === 'custom') {
+      e.preventDefault();
+      
+      var customAmount = parseFloat(customAmountInput.value);
+      if (!customAmount || customAmount < 1) {
+        alert('Please enter a valid custom amount (minimum R1).');
+        return;
+      }
+      
+      // Disable button to prevent double submission
+      addToCartBtn.disabled = true;
+      addToCartBtn.textContent = 'Adding...';
+      
+      // Add the item to cart first
+      var formData = new FormData(this);
+      
+      fetch('/cart/add.js', {
+        method: 'POST',
+        body: formData
+      })
+      .then(response => response.json())
+      .then(data => {
+        // Now update the cart line with custom properties
+        return fetch('/cart/change.js', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            id: data.id,
+            quantity: data.quantity,
+            properties: {
+              'Gift Card Amount': 'custom',
+              'Custom Amount': customAmount.toString()
+            }
+          })
+        });
+      })
+      .then(response => response.json())
+      .then(cartData => {
+        // Update displayed prices before redirecting
+        updateDisplayedPrices(customAmount);
+        
+        // Redirect to cart
+        window.location.href = '/cart';
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        alert('There was an error adding the gift card to your cart. Please try again.');
+        addToCartBtn.disabled = false;
+        addToCartBtn.textContent = 'Add to cart';
+      });
+    }
+    // For preset amounts, let the form submit normally
+  });
+</script>

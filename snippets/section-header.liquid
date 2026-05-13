@@ -1,0 +1,485 @@
+{% # components v3.0.1 | Copyright © 2024 Archetype Themes Limited Partnership  | "Shopify Theme Store (https://www.shopify.com/legal/terms#9-additional-services)" License  %}
+{%- comment -%}
+  Renders the header section.
+
+  Accepts:
+  - logo_alignment {string} - The alignment of the logo
+  - nav_position {string} - The position of the navigation
+  - main_menu_alignment {string} - The alignment of the main menu
+  - header_footer_menu {boolean} - Whether to show the footer menu in the header
+  - header_sticky {boolean} - Whether the header is sticky
+  - sticky_index {boolean} - Whether the header is sticky on the index page
+  - sticky_collection {boolean} - Whether the header is sticky on collection pages
+  - overlay_header {boolean} - Whether the header has an overlay
+  - color_header {string} - The color of the header
+  - disable_aria {boolean} - Whether to disable ARIA attributes
+  - type_navigation_size {number} - The font size of the navigation
+  - type_navigation_capitalize {boolean} - Whether to capitalize the navigation
+  - type_navigation_style {string} - The style of the navigation
+  - color_body_bg {string} - The background color of the body
+  - cart_type {string} - Cart type
+  - hydration {string} - The hydration strategy
+
+  Usage:
+  {% render 'section-header' %}
+{%- endcomment -%}
+
+{%- liquid
+  assign logo_alignment = logo_alignment | default: section.settings.logo_alignment | default: 'left'
+  assign nav_position = nav_position | default: 'below'
+  assign main_menu_alignment = main_menu_alignment | default: section.settings.main_menu_alignment | default: 'below'
+  assign header_footer_menu = header_footer_menu | default: section.settings.header_footer_menu, allow_false: true | default: true, allow_false: true
+  assign header_sticky = header_sticky | default: section.settings.header_sticky, allow_false: true | default: false, allow_false: true
+  assign sticky_index = sticky_index | default: section.settings.sticky_index, allow_false: true | default: false, allow_false: true
+  assign sticky_collection = sticky_collection | default: section.settings.sticky_collection, allow_false: true | default: false, allow_false: true
+  assign overlay_header = overlay_header | default: false, allow_false: true
+  assign color_header = color_header | default: settings.color_header | default: '#fff'
+  assign disable_aria = disable_aria | default: false, allow_false: true
+  assign type_navigation_size = type_navigation_size | default: settings.type_navigation_size | default: 18
+  assign type_navigation_capitalize = type_navigation_capitalize | default: settings.type_navigation_capitalize, allow_false: true | default: false, allow_false: true
+  assign type_navigation_style = type_navigation_style | default: settings.type_navigation_style | default: 'body'
+  assign color_body_bg = color_body_bg | default: settings.color_body_bg | default: '#fff'
+  assign hydration = hydration | default: 'on:idle'
+  assign cart_type = cart_type | default: settings.cart_type | default: blank
+
+  if main_menu_alignment == 'left' or main_menu_alignment == 'left-center'
+    assign nav_position = 'beside'
+  endif
+
+  if main_menu_alignment == 'center'
+    assign logo_alignment = 'center'
+  endif
+
+  assign template_name = template | replace: '.', ' ' | truncatewords: 2, '' | handle
+
+  if template_name == 'index' and sticky_index
+    assign overlay_header = true
+  endif
+  if template_name contains 'collection' and collection.image and sticky_collection
+    assign overlay_header = true
+  endif
+-%}
+
+{%- capture mobile_nav -%}
+  {%- render 'header-mobile-nav', container: 'MobileNav', in_header: true -%}
+  {%- if header_footer_menu -%}
+    <clone-footer>
+      <div id="MobileNavFooter"></div>
+    </clone-footer>
+    <script type="module">
+      import '@archetype-themes/modules/clone-footer'
+    </script>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture mini_cart -%}
+  {%- render 'header-cart-drawer' -%}
+{%- endcapture -%}
+
+{%- capture close_cart_button -%}
+  <button type="button" class="site-nav__link site-nav__link--icon js-close-header-cart">
+    <span>
+      {% render 't_with_fallback', key: 'actions.close', fallback: 'Close' -%}
+    </span>
+    <span>
+      {% render 'icon', name: 'close' %}
+    </span>
+  </button>
+{%- endcapture -%}
+
+<style>
+  .site-nav__link {
+    font-size: {{ type_navigation_size }}px;
+  }
+  {% if type_navigation_capitalize %}
+    .site-nav__link {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+  {% endif %}
+
+  {% if mainmenu.length > 6 %}
+    .site-nav__link {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  {% endif %}
+</style>
+
+<style>
+@font-face {
+  font-family: 'GillSansC';
+  src: url('{{ 'GillSansC.woff' | asset_url }}') format('woff'),
+       url('{{ 'GillSansC.woff2' | asset_url }}') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media only screen and (max-width: 768px) {
+  .flickity-viewport:nth-child(2){
+    min-height:561px;
+    
+  }
+
+  .template-product video {
+    height:561px;
+  }
+}
+
+</style>
+
+
+<!-- CUSTOM -->
+<script async
+  src="https://code.jquery.com/jquery-1.9.1.min.js"
+  integrity="sha256-wS9gmOZBqsqWxgIVgA8Y9WcQOa7PgSIX+rPA0VL2rbQ="
+  crossorigin="anonymous"></script>
+
+<!-- Hotjar Tracking Code for https://hertexhaus.co.za/ -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:3487465,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script> 
+
+
+<script>
+  // Check if we're on cart or checkout page and update prices
+  document.addEventListener('DOMContentLoaded', function() {
+    // Check if there's a gift card with custom amount in the cart
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+        for (var i = 0; i < cart.items.length; i++) {
+          var item = cart.items[i];
+          if (item.properties && item.properties['Custom Amount']) {
+            var customAmount = parseFloat(item.properties['Custom Amount']);
+            if (customAmount > 0) {
+              updateDisplayedPrices(customAmount * item.quantity);
+              break;
+            }
+          }
+        }
+      })
+      .catch(error => {
+        console.log('Could not fetch cart data');
+      });
+
+      var width = Math.max(document.documentElement.clientWidth, window.innerWidth || 0);
+      //fix for video aspect being wrong on product page:
+      jQuery('.product__thumb-item, .product__thumb-arrow').on('click', function(){     
+          
+        //if($(this).find('.product__thumb-icon').length > 0){          
+            $($('.flickity-viewport')[1]).height('800px'); 
+            $('video').parent().parent().parent().parent().parent().parent().height($('.product-grid__container').height());
+            $('video').height('800px');
+
+            if(width <= 768){
+              $($('.flickity-viewport')[1]).height('410px'); 
+              $('video').height('410px');
+           }
+        //}
+      });
+
+      
+      if(width <= 768){
+        const el = jQuery('.flickity-viewport')[1];
+        if (el) {
+          resizeObserver.observe(el);
+        }
+       
+      }
+     
+  });
+
+  // Create a ResizeObserver
+const resizeObserver = new ResizeObserver(entries => {
+  for (let entry of entries) {
+    const { height } = entry.contentRect;
+    //console.log("Height changed to:", height);
+
+    // Call your custom function here
+    $($('.flickity-viewport')[1]).height('561px');
+    $($('.flickity-viewport')[1]).find('.product-main-slide').height('561px');
+    $('video-media').height('561px').css('aspect-ratio', 'unset');
+  }
+});
+
+    // Function to update displayed prices on the frontend
+  function updateDisplayedPrices(customAmount) {
+
+      // Find all cart items
+      var cartItems = document.querySelectorAll('.cart__item');
+      
+      cartItems.forEach(function(cartItem) {
+        // Check if this specific cart item contains "Gift Card" in its name
+        var itemName = cartItem.querySelector('.cart__item-name');
+        if (itemName && itemName.textContent.toLowerCase().includes('gift card')) {
+          // Remove variants only for this gift card item
+          var variants = cartItem.querySelector('.cart__item--variants');
+          if (variants) {
+            variants.remove();
+          }
+        }
+      });
+
+
+    // Update cart page prices if we're on the cart page
+    if (window.location.pathname === '/cart') {
+      // Find all price elements that need updating
+      var priceElements = document.querySelectorAll('.cart-item__price, .cart-item__final-price, .cart-item__total-price, .cart__price');
+      var subtotalElements = document.querySelectorAll('.cart-subtotal, .cart-total, [data-subtotal]'); 
+      
+      // Format the custom amount as currency
+      var formattedAmount = 'R ' + customAmount.toFixed(2);
+      
+      // Update individual item prices
+      priceElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+      
+      // Update subtotal
+      subtotalElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+    }
+    
+    // Update checkout page prices if we're on checkout
+    if (window.location.pathname.includes('/checkout')) {
+      var checkoutPriceElements = document.querySelectorAll('.product__price, .product__final-price, .product__total');
+      var checkoutSubtotalElements = document.querySelectorAll('.subtotal, .total');
+      
+      var formattedAmount = 'R ' + customAmount.toFixed(2);
+      
+      checkoutPriceElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+      
+      checkoutSubtotalElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+    }
+
+
+        //all other pages
+      // Find all price elements that need updating
+      var priceElements = document.querySelectorAll('.cart-item__price, .cart-item__final-price, .cart-item__total-price, .cart__price');
+      var subtotalElements = document.querySelectorAll('.cart-subtotal, .cart-total, [data-subtotal]'); 
+      
+      // Format the custom amount as currency
+      var formattedAmount = 'R ' + customAmount.toFixed(2);
+      
+      // Update individual item prices
+      priceElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+      
+      // Update subtotal
+      subtotalElements.forEach(function(element) {
+        element.textContent = formattedAmount;
+      });
+
+
+  }
+
+        document.addEventListener('cart:updated', function(event) {
+        // Your code here
+        console.log('Cart has been updated:', event.detail);
+            // Check if there's a gift card with custom amount in the cart
+    fetch('/cart.js')
+      .then(response => response.json())
+      .then(cart => {
+        for (var i = 0; i < cart.items.length; i++) {
+          var item = cart.items[i];
+          if (item.properties && item.properties['Custom Amount']) {
+            var customAmount = parseFloat(item.properties['Custom Amount']);
+            if (customAmount > 0) {
+              updateDisplayedPrices(customAmount * item.quantity);
+              break;
+            }
+          }
+        }
+      })
+      .catch(error => {
+        console.log('Could not fetch cart data');
+      });
+      });
+
+    
+
+</script>
+
+
+<style>
+  .collection-item__title {
+    display: block;
+    font-weight: 500;
+    margin-top: 5px;
+    padding: 0 7%;
+}
+  .grid-product__price--current {
+    display: inline-block;
+    font-size: calc(var(--typeBaseSize) + 2px);
+    font-weight: 500;
+    margin-right: 5px;
+    font-size: 16px!important;
+}
+
+  .shopify-payment-button__button {
+    border: 1px solid!important;
+    border-color: #000!important;
+}
+</style>
+
+<!-- CUSTOM -->
+
+{%- capture slot_header -%}
+  <header
+    id="SiteHeader"
+    class="site-header{% if type_navigation_style == 'heading' %} heading-font-stack{% endif %}"
+    data-sticky="{{ header_sticky }}"
+    data-overlay="{{ overlay_header }}"
+  >
+    <div class="site-header__element site-header__element--top">
+      <div class="page-width">
+        <div
+          class="header-layout"
+          data-layout="{{ main_menu_alignment }}"
+          data-nav="{{ nav_position }}"
+          data-logo-align="{{ logo_alignment }}"
+        >
+          {%- if nav_position == 'below' and logo_alignment == 'left' -%}
+            <div class="header-item header-item--compress-nav small--hide">
+              <button
+                type="button"
+                class="site-nav__link site-nav__link--icon site-nav__compress-menu{% if type_navigation_style == 'heading' %} heading-font-stack{% endif %}"
+              >
+                {% render 'icon', name: 'hamburger' %}
+                <span class="icon__fallback-text visually-hidden">
+                  {% render 't_with_fallback', key: 'labels.site_navigation', fallback: 'Site navigation' -%}
+                </span>
+              </button>
+            </div>
+          {%- endif -%}
+
+          {%- if logo_alignment == 'left' -%}
+            <div class="header-item header-item--logo">
+              {%- render 'header-logo-block' -%}
+            </div>
+          {%- endif -%}
+
+          {%- if nav_position == 'below' -%}
+            <div class="header-item header-item--search small--hide">
+              {%- if logo_alignment == 'center' -%}
+                <button
+                  type="button"
+                  class="site-nav__link site-nav__link--icon site-nav__compress-menu{% if type_navigation_style == 'heading' %} heading-font-stack{% endif %}"
+                >
+                  {% render 'icon', name: 'hamburger' %}
+                  <span class="icon__fallback-text visually-hidden">
+                    {% render 't_with_fallback', key: 'labels.site_navigation', fallback: 'Site navigation' -%}
+                  </span>
+                </button>
+              {%- endif -%}
+
+              {%- render 'predictive-search', context: 'header' -%}
+            </div>
+          {%- endif -%}
+
+          {%- if nav_position == 'beside' -%}
+            <div
+              class="header-item header-item--navigation{% if main_menu_alignment == 'left-center' %} text-center{% endif %}"
+              {% unless disable_aria %}
+                role="navigation" aria-label="Primary"
+              {% endunless %}
+            >
+              {%- render 'header-desktop-nav', nav_position: nav_position -%}
+            </div>
+          {%- endif -%}
+
+          {%- if logo_alignment == 'center' -%}
+            <div class="header-item header-item--logo">
+              {%- render 'header-logo-block' -%}
+            </div>
+          {%- endif -%}
+
+          <div class="header-item header-item--icons">
+            <div class="site-nav">
+              {%- render 'header-icons', nav_position: nav_position -%}
+              {%- if cart_type == 'dropdown' -%}
+                <div class="site-nav__close-cart">
+                  {%- render 'close-cart', close_cart_button: close_cart_button -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {%- render 'header-search' -%}
+    </div>
+
+    {%- if nav_position == 'below' -%}
+      <div class="site-header__element site-header__element--sub" data-type="nav">
+        <div
+          class="page-width{% if logo_alignment == 'center' %} text-center{% endif %}"
+          {% unless disable_aria %}
+            role="navigation" aria-label="Primary"
+          {% endunless %}
+        >
+          {%- render 'header-desktop-nav', nav_position: nav_position -%}
+        </div>
+      </div>
+
+      <div class="site-header__element site-header__element--sub" data-type="search">
+        <div class="page-width medium-up--hide">
+          {%- render 'predictive-search', context: 'header' -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="page-width site-header__drawers">
+      <div class="site-header__drawers-container">
+        {%- # Enable header cart drawer when not on cart page -%}
+        {%- unless request.page_type == 'cart' -%}
+          {%- render 'header-drawer',
+            slot: mini_cart,
+            open: 'cart:open',
+            close: 'cart:close',
+            class: 'site-header__cart'
+          -%}
+        {%- endunless -%}
+
+        {%- render 'header-drawer',
+          slot: mobile_nav,
+          open: 'mobileNav:open',
+          close: 'mobileNav:close',
+          class: 'site-header__mobile-nav medium-up--hide'
+        -%}
+      </div>
+    </div>
+  </header>
+{%- endcapture -%}
+
+<is-land {{ hydration }}>
+  <header-section
+    data-section-id="{{ section.id }}"
+    data-section-index="{{ section.index }}"
+    data-section-type="header"
+    data-cart-type="{{ cart_type }}"
+    defer-hydration
+  >
+    {%- render 'header-nav', slot: slot_header, overlay_header: overlay_header -%}
+  </header-section>
+
+  <template data-island>
+    <script type="module">
+      import 'components/section-header'
+    </script>
+  </template>
+</is-land>
